@@ -1,0 +1,383 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #000;
+  color: #fff;
+  margin: 0;
+}
+
+/* NAVBAR */
+.navbar {
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  padding: 15px 0;
+}
+
+.logo {
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.nav-links a {
+  position: relative;
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  opacity: 0.7;
+  padding-bottom: 6px;
+  transition: opacity 0.3s;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 1px;
+  background: white;
+  transition: width 0.4s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+
+/* HERO VIDEO */
+.hero {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 5rem;
+  font-weight: 800;
+}
+
+.hero p {
+  opacity: 0.7;
+  font-weight: 300;
+  margin: 20px 0 40px;
+}
+
+.main-btn {
+  border: 1px solid white;
+  padding: 14px 36px;
+  color: white;
+  text-decoration: none;
+  border-radius: 40px;
+  transition: 0.3s;
+}
+
+.main-btn:hover {
+  background: white;
+  color: black;
+}
+
+section {
+  padding: 120px 0;
+}
+
+/* PARALLAX (ABOUT SECTION) */
+.parallax {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(180deg, #111 0%, #000 100%);
+  background-attachment: fixed;
+  padding: 600px;
+}
+
+.parallax .container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.parallax h2 {
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.parallax p {
+  max-width: 650px;
+  margin: 0 auto;
+  opacity: 0.7;
+  font-weight: 300;
+}
+
+/* SERVICES */
+.service-card {
+  background: #050505;
+  border: 1px solid #666;
+  padding: 40px;
+  transition: 0.4s ease;
+}
+
+.service-card:hover {
+  transform: scale(1.08);
+  border-color: white;
+}
+
+.service-card button {
+  background: transparent;
+  border: 1px solid #eee;
+  color: #eee;
+  padding: 10px 28px;
+  border-radius: 40px;
+}
+
+.service-card button:hover {
+  background: white;
+  color: black;
+}
+
+/* PORTFOLIO */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.case {
+  height: 220px;
+  border: 1px solid #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  transition: 0.4s;
+}
+
+.case:hover {
+  background: white;
+  color: black;
+  transform: scale(1.08);
+}
+
+/* CONTACT */
+.contact {
+  text-align: center;
+}
+
+.contact h2 {
+  margin-bottom: 40px;
+}
+
+/* SCROLL ANIMATION */
+.reveal {
+  opacity: 0;
+  transform: translateY(80px) scale(0.96);
+  transition: 1s cubic-bezier(.19,1,.22,1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+
+/* HERO TEXT SPLIT ANIMATION */
+.animated-title {
+  position: relative;
+  font-size: 5rem;
+  font-weight: 800;
+  color: transparent;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.animated-title span {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.animated-title span:nth-child(1) {
+  color: white;
+  transition: 0.5s;
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+}
+
+.animated-title span:nth-child(2) {
+  color: white;
+  transition: 0.5s;
+  clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+}
+
+.animated-title span:nth-child(3) {
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 100%;
+  background: white;
+  color: black;
+  font-size: 0.22em;
+  letter-spacing: 0.5em;
+  text-align: center;
+  padding: 6px 0;
+  transition: 0.5s;
+}
+
+.animated-title:hover span:nth-child(1) {
+  transform: translateY(-18px);
+}
+
+.animated-title:hover span:nth-child(2) {
+  transform: translateY(18px);
+}
+
+.animated-title:hover span:nth-child(3) {
+  transform: translateY(-50%) scaleY(1);
+}
+
+/* CINEMATIC LOADER LINE */
+
+.site-sweep {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.site-sweep::before {
+  content: "";
+  position: absolute;
+  width: 220%;
+  height: 3px;
+  background: rgba(255,255,255,0.7);
+  top: -60%;
+  left: -60%;
+  transform: rotate(45deg);
+  animation: sweep 2.4s cubic-bezier(.19,1,.22,1) forwards;
+  filter: invert(1);
+  box-shadow: 0 0 18px rgba(255,255,255,0.8);
+
+}
+
+
+/* diagonal motion */
+@keyframes sweep {
+  from {
+    transform: translate(-130%, -130%) rotate(45deg);
+  }
+  to {
+    transform: translate(130%, 130%) rotate(45deg);
+  }
+}
+
+
+/* page reveal fade + lift */
+body {
+  animation: siteReveal 1.4s ease forwards;
+}
+
+@keyframes siteReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* FOOTER */
+.footer {
+padding: 80px 0;
+border-top: 1px solid #222;
+text-align: center;
+opacity: 0.7;
+}
+
+
+.footer strong {
+font-weight: 800;
+letter-spacing: -1px;
+opacity: 1;
+}
+
+
+.footer p {
+margin-top: 15px;
+font-size: 0.9rem;
+}
+
+
+.footer-links {
+margin-top: 25px;
+}
+
+
+.footer-links a {
+margin: 0 12px;
+color: white;
+text-decoration: none;
+opacity: 0.6;
+}
+
+
+.footer-links a:hover {
+opacity: 1;
+}
+
+.sweep-line {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10000;
+  overflow: hidden;
+}
+
+.sweep-line::before {
+  content: "";
+  position: absolute;
+  width: 250%;
+  height: 4px;
+  background: rgba(255,255,255,0.8);
+  top: -70%;
+  left: -70%;
+  transform: rotate(45deg);
+  animation: sweepMove 2.5s cubic-bezier(.19,1,.22,1) forwards;
+  filter: invert(1);
+  box-shadow: 0 0 25px rgba(255,255,255,0.9);
+}
+
+@keyframes sweepMove {
+  from {
+    transform: translate(-150%, -150%) rotate(45deg);
+  }
+  to {
+    transform: translate(150%, 150%) rotate(45deg);
+  }
+}
